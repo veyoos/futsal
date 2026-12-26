@@ -14,15 +14,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->prepare("UPDATE settings SET year=?, title=?, org_name=? WHERE id=1")->execute([$year, $title, $org]);
             flash_set('تنظیمات ذخیره شد و سال برگزاری در هدر سایت نمایش داده می‌شود.', 'success');
         } elseif ($action === 'save_reg_window') {
-            $toDb = function ($v) {
-                $v = trim((string)($v ?? ''));
-                if ($v === '') return null;
-                $ts = strtotime($v);
-                return $ts ? date('Y-m-d H:i:s', $ts) : null;
-            };
-            $pdo->prepare("UPDATE settings SET reg_start = ?, reg_end = ? WHERE id = 1")
-                ->execute([$toDb($_POST['reg_start'] ?? ''), $toDb($_POST['reg_end'] ?? '')]);
-            flash_set('مهلت ثبت‌نام تیم ذخیره شد. خارج از این بازه زمانی، ثبت‌نام تیم انجام نمی‌شود.', 'success');
+            $start = posted_jalali_to_mysql_datetime('rs');
+            $end = posted_jalali_to_mysql_datetime('re');
+            if ($start === false || $end === false) {
+                flash_set('تاریخ یا ساعت انتخاب‌شده معتبر نیست؛ لطفاً دوباره بررسی کنید.', 'error');
+            } elseif ($start !== null && $end !== null && strtotime($end) <= strtotime($start)) {
+                flash_set('تاریخ پایان ثبت‌نام باید بعد از تاریخ شروع باشد.', 'error');
+            } else {
+                $pdo->prepare("UPDATE settings SET reg_start = ?, reg_end = ? WHERE id = 1")
+                    ->execute([$start, $end]);
+                flash_set('مهلت ثبت‌نام تیم ذخیره شد. خارج از این بازه زمانی، ثبت‌نام تیم انجام نمی‌شود.', 'success');
+            }
         } elseif ($action === 'add_unit') {
             $name = trim($_POST['name'] ?? '');
             if ($name !== '') {
@@ -94,19 +96,25 @@ page_head('تنظیمات مدیر', 'admin/settings.php');
 
         <div class="card neo" style="margin-top:16px">
             <h3><?= icon('clock',18) ?> مهلت ثبت‌نام تیم</h3>
-            <p class="muted">بازه زمانی ثبت‌نام تیم را مشخص کنید. اگر زمان فعلی خارج از این بازه باشد، هنگام ثبت‌نام تیم خطای «زمان ثبت نام تیم به پایان رسیده است» نمایش داده می‌شود. خالی گذاشتن هر دو فیلد یعنی بدون محدودیت زمانی.</p>
+            <p class="muted">تاریخ و ساعت شمسی شروع و پایان ثبت‌نام تیم را مشخص کنید. اگر زمان فعلی خارج از این بازه باشد، هنگام ثبت‌نام تیم خطای «زمان ثبت نام تیم به پایان رسیده است» نمایش داده می‌شود. اگر تیک هر کران را بردارید، آن کران نامحدود می‌شود؛ برداشتن تیک هر دو کران یعنی ثبت‌نام بدون محدودیت زمانی.</p>
             <form method="post">
                 <?= csrf_input() ?><input type="hidden" name="action" value="save_reg_window">
                 <div class="field">
-                    <label>شروع ثبت‌نام تیم</label>
-                    <input class="input" type="datetime-local" name="reg_start" value="<?= !empty($settings['reg_start']) ? date('Y-m-d\TH:i', strtotime($settings['reg_start'])) : '' ?>">
+                    <label><input type="checkbox" name="rs_enabled" value="1" <?= !empty($settings['reg_start']) ? 'checked' : '' ?>> محدودیت برای شروع ثبت‌نام تیم</label>
+                    <?php jalali_datetime_fields($settings['reg_start'] ?? null, 'rs'); ?>
                 </div>
                 <div class="field">
-                    <label>پایان ثبت‌نام تیم</label>
-                    <input class="input" type="datetime-local" name="reg_end" value="<?= !empty($settings['reg_end']) ? date('Y-m-d\TH:i', strtotime($settings['reg_end'])) : '' ?>">
+                    <label><input type="checkbox" name="re_enabled" value="1" <?= !empty($settings['reg_end']) ? 'checked' : '' ?>> محدودیت برای پایان ثبت‌نام تیم</label>
+                    <?php jalali_datetime_fields($settings['reg_end'] ?? null, 're'); ?>
                 </div>
                 <button class="btn btn-primary" type="submit"><?= icon('check',16) ?> ذخیره مهلت ثبت‌نام</button>
             </form>
+            <?php if (!empty($settings['reg_start']) || !empty($settings['reg_end'])): ?>
+            <p class="muted" style="margin-top:8px;font-size:.85rem">
+                بازه فعلی: از <?= !empty($settings['reg_start']) ? mysql_to_jalali_datetime($settings['reg_start']) : '—' ?>
+                تا <?= !empty($settings['reg_end']) ? mysql_to_jalali_datetime($settings['reg_end']) : '—' ?>
+            </p>
+            <?php endif; ?>
             <p class="muted" style="margin-top:8px;font-size:.85rem">
                 وضعیت فعلی:
                 <?php

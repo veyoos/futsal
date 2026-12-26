@@ -96,6 +96,16 @@ function mysql_to_jalali($mysql_date, $sep = '/', $persian_digits = false)
     return $persian_digits ? fa_num($out) : $out;
 }
 
+/** تبدیل تاریخ‌زمان MySQL به رشته شمسی با ساعت: «۱۴۰۳/۰۵/۱۲ ساعت ۰۸:۰۰» */
+function mysql_to_jalali_datetime($mysql_dt)
+{
+    if (empty($mysql_dt) || $mysql_dt === '0000-00-00 00:00:00') {
+        return '—';
+    }
+    $time = substr((string)$mysql_dt, 11, 5);
+    return mysql_to_jalali($mysql_dt, '/', true) . ' ساعت ' . fa_num($time);
+}
+
 /** تبدیل اجزای تاریخ شمسی ورودی به رشته MySQL (Y-m-d) برای ذخیره‌سازی */
 function jalali_to_mysql($jy, $jm, $jd)
 {

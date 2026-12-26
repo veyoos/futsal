@@ -7,6 +7,7 @@
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/jalali.php';
+require_once __DIR__ . '/jalali_input.php';
 require_once __DIR__ . '/functions.php';
 require_once __DIR__ . '/image.php';
 require_once __DIR__ . '/auth.php';
