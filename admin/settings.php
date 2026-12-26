@@ -84,6 +84,8 @@ page_head('تنظیمات مدیر', 'admin/settings.php');
 
         <div class="card neo" style="margin-top:16px">
             <h3>ساخت کاربر اپراتور</h3>
+            <p class="muted">فهرست اپراتورهای ساخته‌شده و مدیریت همه کاربران (رمز جدید / حذف) در صفحه «کاربران و اپراتورها» است.</p>
+            <a class="btn btn-sm" href="<?= a('admin/users.php?role=operator') ?>"><?= icon('users',15) ?> مشاهده فهرست اپراتورها</a>
             <form method="post">
                 <?= csrf_input() ?><input type="hidden" name="action" value="add_operator">
                 <div class="field"><label>نام‌کاربری اپراتور</label><input class="input" name="username" required dir="ltr" placeholder="GZip..."></div>

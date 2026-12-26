@@ -36,6 +36,7 @@ page_head('پنل مدیر', 'admin/index.php');
     <a class="panel-link card neo" href="<?= a('operator/index.php') ?>"><?= icon('whistle') ?> اپراتور مسابقات</a>
     <a class="panel-link card neo" href="<?= a('admin/settings.php') ?>"><?= icon('settings') ?> تنظیمات، واحدها و لوگوها</a>
     <a class="panel-link card neo" href="<?= a('admin/password.php') ?>"><?= icon('key') ?> تغییر رمز عبور مدیر</a>
+    <a class="panel-link card neo" href="<?= a('admin/users.php') ?>"><?= icon('users') ?> کاربران و اپراتورها (حذف / رمز جدید)</a>
     <a class="panel-link card neo" href="<?= a('public/bracket.php') ?>"><?= icon('trophy') ?> نمودار حذفی</a>
     <a class="panel-link card neo" href="<?= a('public/standings.php') ?>"><?= icon('ranking') ?> جداول مسابقات</a>
 </div>

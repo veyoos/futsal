@@ -63,11 +63,16 @@ page_head($pageTitle, 'admin/players.php');
                 <?php endif; ?>
             </td>
             <td>
+                <?php if ($p['status'] === 'pending'): ?>
                 <form method="post" class="inline-form"><?= csrf_input() ?><input type="hidden" name="player_id" value="<?= $p['id'] ?>"><input type="hidden" name="action" value="approve">
                     <button class="btn btn-sm btn-primary" type="submit">تأیید</button></form>
                 <form method="post" class="inline-form"><?= csrf_input() ?><input type="hidden" name="player_id" value="<?= $p['id'] ?>"><input type="hidden" name="action" value="reject">
                     <input class="input" name="reason" required placeholder="دلیل رد (برای بازیکن نمایش داده می‌شود)" style="width:190px" title="دلیل رد">
                     <button class="btn btn-sm btn-ghost" type="submit" data-confirm="ثبت‌نام این بازیکن با این دلیل رد شود؟">رد</button></form>
+                <?php elseif ($p['status'] === 'rejected'): ?>
+                <form method="post" class="inline-form"><?= csrf_input() ?><input type="hidden" name="player_id" value="<?= $p['id'] ?>"><input type="hidden" name="action" value="approve">
+                    <button class="btn btn-sm btn-primary" type="submit">تأیید مجدد</button></form>
+                <?php endif; ?>
                 <a class="btn btn-sm" href="<?= a('admin/player_edit.php?id=' . $p['id']) ?>"><?= icon('edit',14) ?> ویرایش</a>
                 <a class="btn btn-sm" href="<?= a('admin/print_player.php?id=' . $p['id']) ?>"><?= icon('print',14) ?> کارت</a>
                 <?php if ($p['insurance_photo']): ?><a class="btn btn-sm" target="_blank" href="<?= e(a($p['insurance_photo'])) ?>">بیمه</a><?php endif; ?>
