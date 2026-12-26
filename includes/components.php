@@ -92,7 +92,7 @@ function render_match_card($m)
         <div style="display:flex;align-items:center;gap:10px">
             <div style="flex:1;text-align:left">
                 <img class="team-logo" src="<?= $t1?team_logo_url($t1):a('Logo.png') ?>" alt="" style="float:left;margin-left:8px">
-                <div style="font-weight:700"><?= $t1 ? e($t1['name']) : 'انتخاب نشده' ?></div>
+                <div style="font-weight:700"><?= $t1 ? team_name_link($t1) : 'انتخاب نشده' ?></div>
             </div>
             <div style="font-weight:800;font-size:1.2rem;min-width:54px;text-align:center">
                 <?php if ($m['status'] === 'played'): ?>

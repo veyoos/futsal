@@ -53,7 +53,7 @@ function stat_row($rank, $t, $val) {
     <tbody>
     <?php foreach ($clean as $i=>$t): ?>
         <tr><td><?= fa_num($i+1) ?></td>
-        <td style="text-align:right"><span class="team-cell"><img class="team-logo" src="<?= team_logo_url($t) ?>" alt=""><?= e($t['name']) ?></span></td>
+        <td style="text-align:right"><span class="team-cell"><img class="team-logo" src="<?= team_logo_url($t) ?>" alt=""><?= team_name_link($t) ?></span></td>
         <td><?= fa_num($t['YC']) ?></td><td><?= fa_num($t['RC']) ?></td><td><?= fa_num($t['GF']) ?></td><td><?= fa_num($t['GA']) ?></td></tr>
     <?php endforeach; ?>
     </tbody>

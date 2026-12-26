@@ -324,3 +324,18 @@ video.camera-view{transform:scaleX(-1)}
 .print-card .pc-head img{width:96px;height:96px;object-fit:cover;border-radius:12px}
 table.tbl td .btn-sm{margin:2px}
 @media(max-width:640px){.cards-grid{grid-template-columns:1fr 1fr}.player-card-fc .pc-photo{width:84px;height:96px}.kv{grid-template-columns:105px 1fr}}
+
+/* ---------- لینک نام تیم و پاپ‌آپ اطلاعات تیم ---------- */
+.team-name-link{color:var(--ink);cursor:pointer;font-weight:700;border-bottom:1px dotted var(--accent-3);text-decoration:none}
+.team-name-link:hover{color:var(--accent-3)}
+.modal-overlay{position:fixed;inset:0;z-index:200;display:none;align-items:flex-start;justify-content:center;padding:14px;overflow-y:auto;background:rgba(20,26,38,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.modal-overlay.open{display:flex}
+.modal-box{width:100%;max-width:660px;margin:22px auto;padding:18px}
+.modal-close{float:left;margin-bottom:8px}
+.modal-box .modal-head{display:flex;gap:14px;align-items:center;clear:both}
+.modal-box .modal-head img{width:68px;height:68px;border-radius:16px;object-fit:contain;background:#fff;padding:5px;flex:none}
+.squad-photo{width:46px;height:46px;border-radius:10px;object-fit:cover;background:#fff}
+.yc-dot,.rc-dot{display:inline-block;width:11px;height:14px;border-radius:2px;vertical-align:middle;margin-left:5px}
+.yc-dot{background:#f7d117;border:1px solid #c9a800}
+.rc-dot{background:#d32f2f;border:1px solid #8f1d1d}
+@media(max-width:640px){.modal-box{margin:8px auto;padding:14px}.modal-box .modal-head img{width:54px;height:54px}}

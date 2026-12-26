@@ -20,7 +20,7 @@ page_head('آقایان گل', 'public/scorers.php');
                         <?= e($s['first_name'] . ' ' . $s['last_name']) ?>
                     </span>
                 </td>
-                <td><?= $s['team_name'] ? e($s['team_name']) : '—' ?></td>
+                <td><?= $s['team_name'] ? team_name_link(['id' => $s['team_id'], 'name' => $s['team_name']]) : '—' ?></td>
                 <td><b><?= fa_num($s['goals']) ?></b></td>
             </tr>
         <?php endforeach; ?>

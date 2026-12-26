@@ -32,7 +32,7 @@ function bracket_match($m) {
         </div>
         <div class="mteam <?= $w2 ? 'win' : '' ?>">
             <img class="team-logo" src="<?= $t2 ? team_logo_url($t2) : a('Logo.png') ?>" alt="">
-            <span style="flex:1"><?= $t2 ? e($t2['name']) : 'برنده قبلی' ?></span>
+            <span style="flex:1"><?= $t2 ? team_name_link($t2) : 'برنده قبلی' ?></span>
             <b><?= $played ? fa_num($m['team2_score']) : '؟' ?></b>
         </div>
         <div class="muted" style="font-size:.75rem;margin-top:4px">

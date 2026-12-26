@@ -13,6 +13,7 @@ function nav_items()
         ['href' => 'public/scorers.php',  'icon' => 'star',    'label' => 'آقایان گل'],
         ['href' => 'public/stats.php',    'icon' => 'chart',   'label' => 'آمار'],
         ['href' => 'public/bracket.php',  'icon' => 'trophy',  'label' => 'حذفی'],
+        ['href' => 'public/teams.php',    'icon' => 'team',    'label' => 'تیم‌های حاضر'],
         ['href' => 'public/rules.php',    'icon' => 'info',    'label' => 'قوانین'],
         ['href' => 'register.php',        'icon' => 'user',    'label' => 'ثبت‌نام'],
     ];

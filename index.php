@@ -66,7 +66,7 @@ page_head('', 'index.php');
                     <tr>
                         <td><?= fa_num($i+1) ?></td>
                         <td style="text-align:right"><?= e($s['first_name'].' '.$s['last_name']) ?></td>
-                        <td><?= $s['team_name'] ? e($s['team_name']) : '—' ?></td>
+                        <td><?= $s['team_name'] ? team_name_link(['id' => $s['team_id'], 'name' => $s['team_name']]) : '—' ?></td>
                         <td><b><?= fa_num($s['goals']) ?></b></td>
                     </tr>
                 <?php endforeach; ?>

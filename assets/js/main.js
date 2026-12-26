@@ -79,3 +79,90 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 });
+
+// ---------- پاپ‌آپ اطلاعات کامل تیم ----------
+document.addEventListener('DOMContentLoaded', function () {
+  var modal = document.getElementById('teamModal');
+  var content = document.getElementById('teamModalContent');
+  var closeBtn = document.getElementById('teamModalClose');
+  if (!modal || !content) return;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fa(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; });
+  }
+
+  function renderTeam(d) {
+    if (!d || d.error) {
+      content.innerHTML = '<p class="center" style="color:var(--danger)">اطلاعات تیم یافت نشد.</p>';
+      return;
+    }
+    var html = '';
+    html += '<div class="modal-head">';
+    html += '<img src="' + esc(d.logo) + '" alt="">';
+    html += '<div><h3 style="margin:0 0 4px">' + esc(d.name) + '</h3>';
+    html += '<span class="badge blue">گروه: ' + esc(d.group) + '</span> ';
+    html += '<span class="badge gray">' + esc(d.org) + '</span></div></div>';
+    html += '<dl class="kv" style="margin:14px 0">';
+    html += '<dt>نام گروه</dt><dd>' + esc(d.group) + '</dd>';
+    html += '<dt>نام تیم</dt><dd>' + esc(d.name) + '</dd>';
+    html += '<dt>نام سرمربی</dt><dd>' + esc(d.coach) + '</dd>';
+    html += '<dt>نام سرپرست</dt><dd>' + esc(d.manager) + '</dd>';
+    html += '</dl>';
+    html += '<h4>بازیکنان تیم</h4>';
+    if (!d.players || !d.players.length) {
+      html += '<p class="muted">بازیکنی برای این تیم ثبت نشده است.</p>';
+    } else {
+      html += '<div class="table-wrap"><table class="tbl" style="min-width:0">';
+      html += '<thead><tr><th>عکس</th><th style="text-align:right">نام بازیکن</th><th>پست</th><th>شماره پیراهن</th><th>گل</th><th>کارت زرد</th><th>کارت قرمز</th></tr></thead><tbody>';
+      d.players.forEach(function (p) {
+        html += '<tr>';
+        html += '<td><img class="squad-photo" src="' + esc(p.photo) + '" alt=""></td>';
+        html += '<td style="text-align:right"><b>' + esc(p.name) + '</b>' + (p.pending ? ' <span class="badge orange">در انتظار تأیید بازیکن</span>' : '') + '</td>';
+        html += '<td>' + esc(p.position) + '</td>';
+        html += '<td>' + (p.jersey ? fa(p.jersey) : '—') + '</td>';
+        html += '<td><b>' + fa(p.goals) + '</b></td>';
+        html += '<td><span class="yc-dot"></span>' + fa(p.yellow) + '</td>';
+        html += '<td><span class="rc-dot"></span>' + fa(p.red) + '</td>';
+        html += '</tr>';
+      });
+      html += '</tbody></table></div>';
+    }
+    content.innerHTML = html;
+  }
+
+  function openTeam(id) {
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    content.innerHTML = '<p class="center muted">در حال بارگذاری اطلاعات تیم...</p>';
+    var url = (window.TEAM_INFO_URL || '') + '?id=' + encodeURIComponent(id);
+    fetch(url)
+      .then(function (r) { return r.json(); })
+      .then(renderTeam)
+      .catch(function () {
+        content.innerHTML = '<p class="center" style="color:var(--danger)">خطا در دریافت اطلاعات تیم. دوباره تلاش کنید.</p>';
+      });
+  }
+
+  function closeTeam() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  document.addEventListener('click', function (ev) {
+    var link = ev.target.closest ? ev.target.closest('.team-name-link') : null;
+    if (link) {
+      ev.preventDefault();
+      openTeam(link.dataset.teamId);
+    }
+  });
+  if (closeBtn) closeBtn.addEventListener('click', closeTeam);
+  modal.addEventListener('click', function (ev) { if (ev.target === modal) closeTeam(); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && modal.classList.contains('open')) closeTeam();
+  });
+});
