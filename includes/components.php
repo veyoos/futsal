@@ -16,6 +16,30 @@ function team_logo_url($team)
     return a('Logo.png');
 }
 
+/**
+ * نام تیم به‌صورت لینک قابل کلیک — با کلیک، پاپ‌آپ اطلاعات کامل تیم باز می‌شود
+ * (اطلاعات از ajax/team_info.php خوانده می‌شود؛ modal در فوتر صفحه قرار دارد)
+ */
+function team_name_link($team)
+{
+    if (!$team || empty($team['id'])) {
+        return e($team['name'] ?? '—');
+    }
+    return '<a href="#" class="team-name-link" data-team-id="' . (int)$team['id'] . '" title="مشاهده اطلاعات کامل تیم">'
+        . e($team['name']) . '</a>';
+}
+
+/** بدنه پاپ‌آپ اطلاعات تیم (در فوتر همه صفحات درج می‌شود) */
+function team_modal_html()
+{
+    return '<div class="modal-overlay" id="teamModal" aria-hidden="true">'
+        . '<div class="modal-box card glass" role="dialog" aria-modal="true" aria-label="اطلاعات کامل تیم">'
+        . '<button type="button" class="btn btn-sm btn-ghost modal-close" id="teamModalClose">'
+        . icon('close', 16) . ' بستن</button>'
+        . '<div id="teamModalContent"><p class="center muted">در حال بارگذاری...</p></div>'
+        . '</div></div>';
+}
+
 /** برچسب هفته به فارسی */
 function week_label($n)
 {
@@ -52,8 +76,8 @@ function render_standings_table($group_id, $highlight_qual = true)
                         <td><?= fa_num($i + 1) ?></td>
                         <td style="text-align:right">
                             <span class="team-cell">
-                                <img class="team-logo" src="<?= team_logo_url($t) ?>" alt="">
-                                <?= e($t['name']) ?>
+                                <a href="#" class="team-name-link" data-team-id="<?= (int)$t['id'] ?>" title="مشاهده اطلاعات کامل تیم"><img class="team-logo" src="<?= team_logo_url($t) ?>" alt=""></a>
+                                <?= team_name_link($t) ?>
                             </span>
                         </td>
                         <td><?= fa_num($t['P']) ?></td>
@@ -91,7 +115,9 @@ function render_match_card($m)
         </div>
         <div style="display:flex;align-items:center;gap:10px">
             <div style="flex:1;text-align:left">
+                <?php if ($t1): ?><a href="#" class="team-name-link" data-team-id="<?= (int)$t1['id'] ?>" title="مشاهده اطلاعات کامل تیم"><?php endif; ?>
                 <img class="team-logo" src="<?= $t1?team_logo_url($t1):a('Logo.png') ?>" alt="" style="float:left;margin-left:8px">
+                <?php if ($t1): ?></a><?php endif; ?>
                 <div style="font-weight:700"><?= $t1 ? team_name_link($t1) : 'انتخاب نشده' ?></div>
             </div>
             <div style="font-weight:800;font-size:1.2rem;min-width:54px;text-align:center">
@@ -102,8 +128,10 @@ function render_match_card($m)
                 <?php endif; ?>
             </div>
             <div style="flex:1;text-align:right">
+                <?php if ($t2): ?><a href="#" class="team-name-link" data-team-id="<?= (int)$t2['id'] ?>" title="مشاهده اطلاعات کامل تیم"><?php endif; ?>
                 <img class="team-logo" src="<?= $t2?team_logo_url($t2):a('Logo.png') ?>" alt="" style="float:right;margin-right:8px">
-                <div style="font-weight:700"><?= $t2 ? e($t2['name']) : 'انتخاب نشده' ?></div>
+                <?php if ($t2): ?></a><?php endif; ?>
+                <div style="font-weight:700"><?= $t2 ? team_name_link($t2) : 'انتخاب نشده' ?></div>
             </div>
         </div>
         <?php if ($m['venue']): ?>

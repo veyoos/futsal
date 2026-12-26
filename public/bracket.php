@@ -27,7 +27,7 @@ function bracket_match($m) {
     <div class="match neo-sm">
         <div class="mteam <?= $w1 ? 'win' : '' ?>">
             <img class="team-logo" src="<?= $t1 ? team_logo_url($t1) : a('Logo.png') ?>" alt="">
-            <span style="flex:1"><?= $t1 ? e($t1['name']) : 'برنده قبلی' ?></span>
+            <span style="flex:1"><?= $t1 ? team_name_link($t1) : 'برنده قبلی' ?></span>
             <b><?= $played ? fa_num($m['team1_score']) : '؟' ?></b>
         </div>
         <div class="mteam <?= $w2 ? 'win' : '' ?>">

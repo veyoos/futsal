@@ -13,7 +13,7 @@ function stat_row($rank, $t, $val) {
     ?>
     <tr>
         <td><?= fa_num($rank) ?></td>
-        <td style="text-align:right"><span class="team-cell"><img class="team-logo" src="<?= team_logo_url($t) ?>" alt=""><?= e($t['name']) ?></span></td>
+        <td style="text-align:right"><span class="team-cell"><img class="team-logo" src="<?= team_logo_url($t) ?>" alt=""><?= team_name_link($t) ?></span></td>
         <td><b><?= fa_num($val) ?></b></td>
     </tr>
     <?php

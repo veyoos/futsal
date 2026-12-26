@@ -70,6 +70,12 @@ $squadStmt = $pdo->prepare("SELECT p.*, tr.id AS transfer_id, tr.jersey_number A
     WHERE tr.team_id = ? AND tr.status IN ('accepted','pending') ORDER BY tr.status DESC, tr.jersey_number ASC");
 $squadStmt->execute([$teamId]); $squad = $squadStmt->fetchAll();
 
+// شماره‌های پیراهن ۱ تا ۱۰ که قبلاً برای بازیکنان این تیم گرفته شده‌اند (در فرم انتخاب نمایش داده نمی‌شوند)
+$usedJerseys = [];
+$usedStmt = $pdo->prepare("SELECT jersey_number FROM transfers WHERE team_id = ? AND status IN ('pending','accepted') AND jersey_number IS NOT NULL");
+$usedStmt->execute([$teamId]);
+$usedJerseys = array_map('intval', $usedStmt->fetchAll(PDO::FETCH_COLUMN) ?: []);
+
 $q = trim($_GET['q'] ?? '');
 $avStmt = $pdo->prepare("SELECT p.*, ou.name AS org_name FROM players p LEFT JOIN org_units ou ON ou.id = p.org_unit_id
     WHERE p.status = 'approved' AND p.team_id IS NULL

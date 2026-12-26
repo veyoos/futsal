@@ -37,6 +37,7 @@ function page_head($title = '', $active = '')
     <title><?= e($title ? $title . ' | ' . $site : $site) ?></title>
     <link rel="stylesheet" href="<?= a('assets/css/style.css') ?>">
     <link rel="icon" href="<?= a('Logo.png') ?>">
+    <script>window.TEAM_INFO_URL = '<?= a('ajax/team_info.php') ?>';</script>
 </head>
 <body>
     <header class="topbar glass">
@@ -90,6 +91,7 @@ function page_foot()
         <a href="<?= a('register.php') ?>" class="<?= strpos($cur,'register')!==false?'active':'' ?>"><?= icon('user',22) ?><span>ثبت‌نام</span></a>
     </nav>
 
+    <?= function_exists('team_modal_html') ? team_modal_html() : '' ?>
     <script src="<?= a('assets/js/main.js') ?>"></script>
 </body>
 </html>

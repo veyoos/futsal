@@ -40,14 +40,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } elseif (!$insurancePath) {
                 $msg = 'عکس بیمه ورزشی اجباری است و باید آپلود شود.';
             } else {
-                // تبدیل عکس به نسخه «لباس تیم ملی» (پردازش محلی)
-                $jerseyPath = UPLOAD_PLAYERS . 'jersey_' . basename($photoPath);
-                $processed = process_jersey_photo($photoPath, $jerseyPath);
-                if ($processed && file_exists($jerseyPath)) {
-                    $photoJersey = $jerseyPath;
-                } else {
-                    $photoJersey = $photoPath;
-                }
+                // عکس بازیکن عیناً همان عکس ارسالی کاربر در سایت نمایش داده می‌شود
+                $photoJersey = $photoPath;
 
                 // نام‌کاربری بازیکن: GZP + سال مسابقات + شماره چهاررقمی (مثلاً GZP14050001)
                 $username = generate_tournament_username('GZP');
@@ -84,8 +78,8 @@ page_head('ثبت‌نام بازیکن', 'register.php');
     <div class="auth-wrap">
         <div class="card glass">
             <h2 class="center" style="color:var(--ok)"><?= icon('check',26) ?> ثبت‌نام بازیکن انجام شد</h2>
-            <img class="preview-img" src="<?= e(a($saved['photo_jersey'])) ?>" alt="عکس بازیکن با لباس تیم ملی">
-            <p class="muted center">عکس شما پس از پردازش با لباس تیم ملی ایران در سایت نمایش داده می‌شود. ثبت‌نام شما در انتظار تأیید مدیر است تا در فهرست بازیکنان مجاز برای انتخاب تیم‌ها قرار بگیرید.</p>
+            <img class="preview-img" src="<?= e(a($saved['photo_jersey'])) ?>" alt="عکس بازیکن">
+            <p class="muted center">عکس ارسالی شما در سایت نمایش داده می‌شود. ثبت‌نام شما در انتظار تأیید مدیر است تا در فهرست بازیکنان مجاز برای انتخاب تیم‌ها قرار بگیرید.</p>
             <div class="cred-box neo-inset">
                 <div class="cred-row"><span>نام بازیکن</span><b><?= e($saved['name']) ?></b></div>
                 <div class="cred-row"><span>نام‌کاربری</span><code><?= e($saved['username']) ?></code></div>
@@ -151,9 +145,7 @@ page_head('ثبت‌نام بازیکن', 'register.php');
             </div>
 
             <div class="note-box">
-                عکس شما در کل سایت و تمام بخش‌های مسابقات نمایش داده می‌شود و پس از آپلود،
-                با «هوش مصنوعی» به تصویری با لباس تیم ملی ایران تبدیل شده و نمایش داده خواهد شد.
-                در صورت بروز مشکل در ارتباط با سرویس هوش مصنوعی، همان عکس ارسالی شما نمایش داده می‌شود.
+                عکس شما عیناً همان‌طور که آپلود کرده‌اید، در کل سایت و تمام بخش‌های مسابقات نمایش داده می‌شود.
             </div>
 
             <div class="field">

@@ -43,9 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             if ($newPhoto) {
                 $photoPath = $newPhoto;
-                $jerseyPath = UPLOAD_PLAYERS . 'jersey_' . basename($newPhoto);
-                $processed = process_jersey_photo($newPhoto, $jerseyPath);
-                $photoJersey = ($processed && file_exists($jerseyPath)) ? $jerseyPath : $newPhoto;
+                $photoJersey = $newPhoto;
             }
 
             // عکس بیمه جدید — اختیاری
@@ -141,8 +139,7 @@ page_head('ویرایش اطلاعات بازیکن', 'player/index.php');
             </div>
 
             <div class="note-box">
-                عکس جدید شما در کل سایت نمایش داده می‌شود و با هوش مصنوعی به تصویری با لباس تیم ملی ایران تبدیل خواهد شد؛
-                در صورت بروز مشکل در ارتباط با سرویس، همان عکس ارسالی شما نمایش داده می‌شود.
+                عکس جدید شما عیناً همان‌طور که ارسال می‌کنید، در کل سایت نمایش داده می‌شود.
             </div>
 
             <div class="field">

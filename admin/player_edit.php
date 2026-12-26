@@ -42,9 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             if ($newPhoto) {
                 $photoPath = $newPhoto;
-                $jerseyPath = UPLOAD_PLAYERS . 'jersey_' . basename($newPhoto);
-                $processed = process_jersey_photo($newPhoto, $jerseyPath);
-                $photoJersey = ($processed && file_exists($jerseyPath)) ? $jerseyPath : $newPhoto;
+                $photoJersey = $newPhoto;
             }
             $insurancePath = $player['insurance_photo'];
             if (!empty($_FILES['insurance']) && $_FILES['insurance']['error'] === UPLOAD_ERR_OK) {
@@ -165,7 +163,7 @@ page_head($page_head, 'admin/players.php');
                 </div>
             <?php endif; ?>
             <div class="field">
-                <label>عکس جدید (اختیاری) — پس از آپلود با هوش مصنوعی به لباس تیم ملی تبدیل می‌شود</label>
+                <label>عکس جدید (اختیاری) — عیناً در سایت نمایش داده می‌شود</label>
                 <label class="upload-zone">
                     <?= icon('upload', 26) ?><br>برای انتخاب عکس کلیک کنید
                     <input type="file" name="photo" accept="image/*" data-preview-for="photoPreview" style="display:none">

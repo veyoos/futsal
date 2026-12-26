@@ -13,6 +13,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $org = trim($_POST['org_name'] ?? '');
             $pdo->prepare("UPDATE settings SET year=?, title=?, org_name=? WHERE id=1")->execute([$year, $title, $org]);
             flash_set('تنظیمات ذخیره شد و سال برگزاری در هدر سایت نمایش داده می‌شود.', 'success');
+        } elseif ($action === 'save_reg_window') {
+            $toDb = function ($v) {
+                $v = trim((string)($v ?? ''));
+                if ($v === '') return null;
+                $ts = strtotime($v);
+                return $ts ? date('Y-m-d H:i:s', $ts) : null;
+            };
+            $pdo->prepare("UPDATE settings SET reg_start = ?, reg_end = ? WHERE id = 1")
+                ->execute([$toDb($_POST['reg_start'] ?? ''), $toDb($_POST['reg_end'] ?? '')]);
+            flash_set('مهلت ثبت‌نام تیم ذخیره شد. خارج از این بازه زمانی، ثبت‌نام تیم انجام نمی‌شود.', 'success');
         } elseif ($action === 'add_unit') {
             $name = trim($_POST['name'] ?? '');
             if ($name !== '') {
@@ -125,49 +135,7 @@ page_head('تنظیمات مدیر', 'admin/settings.php');
             <a class="btn btn-primary" href="<?= a('admin/password.php') ?>"><?= icon('key',16) ?> تغییر رمز عبور مدیر</a>
         </div>
 
-        <div class="card glass" style="margin-top:16px">
-            <h3><?= icon('camera',18) ?> سرویس هوش مصنوعی — تبدیل عکس به لباس تیم ملی</h3>
-            <p class="muted">عکس آپلودی/سلفی بازیکن با این سرویس خارجی به تصویر با لباس تیم ملی ایران تبدیل می‌شود.
-            اگر سرویس در دسترس نباشد یا اتصال برقرار نشود، <b>همان عکس اصلی کاربر</b> قرار می‌گیرد و ثبت‌نام متوقف نمی‌شود.</p>
-            <form method="post">
-                <?= csrf_input() ?><input type="hidden" name="action" value="save_ai">
-                <div class="field">
-                    <label>سرویس</label>
-                    <select class="select" name="ai_provider">
-                        <?php
-                        $providers = ['openai' => 'OpenAI ‏(Images Edit)', 'replicate' => 'Replicate', 'stability' => 'Stability AI ‏(Image-to-Image)', 'huggingface' => 'Hugging Face ‏(Inference API)', 'custom' => 'سفارشی ‏(JSON API)'];
-                        $curProvider = $settings['ai_provider'] ?? 'openai';
-                        foreach ($providers as $k => $label): ?>
-                            <option value="<?= $k ?>" <?= $curProvider === $k ? 'selected' : '' ?>><?= e($label) ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-                <div class="field">
-                    <label>آدرس Endpoint ‏(اختیاری — خالی = پیش‌فرض سرویس)</label>
-                    <input class="input" name="ai_api_url" dir="ltr" value="<?= e($settings['ai_api_url'] ?? '') ?>" placeholder="https://api.openai.com/v1/images/edits">
-                </div>
-                <div class="field">
-                    <label>کلید API ‏(خالی گذاشتن = حفظ کلید فعلی)</label>
-                    <input class="input" type="password" name="ai_api_key" dir="ltr" autocomplete="off"
-                        placeholder="<?= !empty($settings['ai_api_key'] ?? '') ? '•••••••• (کلید ذخیره شده است)' : 'کلید API سرویس را وارد کنید' ?>">
-                </div>
-                <div class="field">
-                    <label>نام مدل ‏(اختیاری — خالی = پیش‌فرض سرویس)</label>
-                    <input class="input" name="ai_model" dir="ltr" value="<?= e($settings['ai_model'] ?? '') ?>" placeholder="gpt-image-1">
-                </div>
-                <p class="muted" style="font-size:.82rem;line-height:1.9">
-                    پیش‌فرض‌ها: OpenAI ← مدل gpt-image-1 و‏ /v1/images/edits · Replicate ← مدل به‌شکل owner/name (مثلاً stability-ai/stable-diffusion-xl) ·
-                    Stability ← انجین stable-diffusion-xl-1024-v1_0 ‏image-to-image · Hugging Face ← مدل timbrooks/instruct-pix2pix ·
-                    سفارشی ← ارسال JSON ‏{model, prompt, image_base64} و دریافت {image_base64} یا {url}.
-                </p>
-                <button class="btn btn-primary" type="submit"><?= icon('check',16) ?> ذخیره تنظیمات هوش مصنوعی</button>
-            </form>
-            <form method="post" style="margin-top:10px">
-                <?= csrf_input() ?><input type="hidden" name="action" value="test_ai">
-                <button class="btn btn-ghost" type="submit" data-confirm="یک درخواست آزمایشی به سرویس هوش مصنوعی ارسال شود؟ (ممکن است مشمول هزینه سرویس شود)">تست اتصال سرویس</button>
-            </form>
-        </div>
-    </div>
+            </div>
 
     <div class="col">
         <div class="card neo">

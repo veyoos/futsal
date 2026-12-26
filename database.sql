@@ -15,11 +15,6 @@ CREATE TABLE `settings` (
   `year`         VARCHAR(10)  NOT NULL DEFAULT '1403',
   `title`        VARCHAR(200) NOT NULL DEFAULT 'جام کارگری فوتسال گهرزمین',
   `org_name`     VARCHAR(200) NOT NULL DEFAULT 'شرکت معدنی و صنعتی گهرزمین',
-  -- تنظیمات سرویس هوش مصنوعی تبدیل عکس به لباس تیم ملی (از پنل مدیر قابل تنظیم است)
-  `ai_provider`  VARCHAR(30)  NOT NULL DEFAULT 'openai',
-  `ai_api_url`   VARCHAR(500) DEFAULT NULL,
-  `ai_api_key`   VARCHAR(255) DEFAULT NULL,
-  `ai_model`     VARCHAR(200) DEFAULT NULL,
   -- مهلت ثبت‌نام تیم (توسط مدیر تنظیم می‌شود؛ خالی = بدون محدودیت زمانی)
   `reg_start`    DATETIME     DEFAULT NULL,
   `reg_end`      DATETIME     DEFAULT NULL,
