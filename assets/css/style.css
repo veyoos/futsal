@@ -1,0 +1,326 @@
+/* ============================================================
+   جام کارگری فوتسال گهرزمین
+   تم: ترکیب Neomorphism + شیشه‌ای (Glisse) + فونت وزیر
+   ============================================================ */
+
+@font-face {
+    font-family: 'Vazir';
+    src: url('../fonts/Vazirmatn-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Vazir';
+    src: url('../fonts/Vazirmatn-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Vazir';
+    src: url('../fonts/Vazirmatn-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
+:root {
+    /* پایه نیومورفیسم */
+    --bg: #e8ecf3;
+    --bg-2: #eef1f6;
+    --shadow-dark: #c3c9d4;
+    --shadow-light: #ffffff;
+    --radius: 20px;
+    --radius-sm: 14px;
+
+    /* رنگ‌های اصلی (سبز/قرمز/آبی ملی) */
+    --accent: #1f9d55;        /* سبز */
+    --accent-2: #d32f2f;      /* قرمز */
+    --accent-3: #1565c0;      /* آبی */
+    --gold: #e0a82e;
+    --ink: #2a2f3a;
+    --muted: #6b7280;
+    --ok: #1f9d55;
+    --danger: #d32f2f;
+    --warn: #e0a82e;
+
+    /* شیشه (Glisse) */
+    --glass-bg: rgba(255, 255, 255, 0.55);
+    --glass-brd: rgba(255, 255, 255, 0.6);
+    --glass-shadow: rgba(31, 38, 50, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+    font-family: 'Vazir', system-ui, 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, var(--bg) 0%, var(--bg-2) 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    padding-bottom: 90px; /* فضای نوار پایین موبایل */
+}
+
+img { max-width: 100%; }
+a { color: var(--accent-3); text-decoration: none; }
+
+/* ---------- ابزارهای نیومورفیسم ---------- */
+.neo {
+    background: var(--bg);
+    border-radius: var(--radius);
+    box-shadow: 9px 9px 18px var(--shadow-dark), -9px -9px 18px var(--shadow-light);
+}
+.neo-sm {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+}
+.neo-inset {
+    background: var(--bg);
+    border-radius: var(--radius);
+    box-shadow: inset 6px 6px 12px var(--shadow-dark), inset -6px -6px 12px var(--shadow-light);
+}
+
+/* ---------- شیشه (Glisse) ---------- */
+.glass {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid var(--glass-brd);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px var(--glass-shadow), inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+/* ---------- کارت عمومی ---------- */
+.card {
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.card h2, .card h3 { margin-top: 0; }
+.section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 1.25rem; font-weight: 700; margin: 28px 0 14px;
+}
+.section-title .icon { width: 26px; height: 26px; }
+.muted { color: var(--muted); }
+.center { text-align: center; }
+
+/* ---------- دکمه‌ها ---------- */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: inherit; font-weight: 600; font-size: .95rem;
+    padding: 11px 20px; border: none; border-radius: 14px; cursor: pointer;
+    color: var(--ink); background: var(--bg);
+    box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:active { transform: translateY(1px); box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); }
+.btn-primary { color: #fff; background: linear-gradient(135deg, var(--accent), #157a41); box-shadow: 5px 5px 12px rgba(31,157,85,.35); }
+.btn-danger { color: #fff; background: linear-gradient(135deg, var(--accent-2), #9e1f1f); box-shadow: 5px 5px 12px rgba(211,47,47,.35); }
+.btn-ghost { background: transparent; box-shadow: none; border: 1px solid var(--shadow-dark); }
+.btn-block { width: 100%; }
+.btn-sm { padding: 7px 13px; font-size: .82rem; border-radius: 11px; }
+
+/* ---------- فرم‌ها ---------- */
+.field { margin-bottom: 16px; }
+.field > label { display: block; font-weight: 600; margin-bottom: 7px; font-size: .9rem; }
+.input, .select, .textarea {
+    width: 100%; font-family: inherit; font-size: .95rem; color: var(--ink);
+    padding: 12px 14px; border: none; border-radius: 14px; background: var(--bg);
+    box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+    outline: none;
+}
+.input:focus, .select:focus, .textarea:focus { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light), 0 0 0 2px var(--accent); }
+.select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-left: 34px; }
+textarea.textarea { resize: vertical; min-height: 90px; }
+
+/* ---------- نوار بالا (هدر) ---------- */
+.topbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 20px; margin-bottom: 18px;
+}
+.topbar .brand { display: flex; align-items: center; gap: 12px; }
+.topbar .brand img { width: 46px; height: 46px; border-radius: 12px; object-fit: contain; background: #fff; padding: 3px; }
+.topbar .brand .titles { line-height: 1.25; }
+.topbar .brand .t1 { font-weight: 700; font-size: 1.02rem; }
+.topbar .brand .t2 { font-size: .78rem; color: var(--muted); }
+.topbar .spacer { flex: 1; }
+.topbar .year-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 12px; font-weight: 700; color: #fff;
+    background: linear-gradient(135deg, var(--accent-3), #0d3c7a);
+    box-shadow: 4px 4px 10px rgba(21,101,192,.3);
+}
+
+/* ---------- ناوبری اصلی ---------- */
+.mainnav { display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 14px; margin-bottom: 14px; }
+.mainnav a {
+    display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px;
+    border-radius: 13px; color: var(--ink); font-weight: 600; font-size: .9rem;
+    background: var(--bg);
+    box-shadow: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light);
+}
+.mainnav a.active { color: #fff; background: linear-gradient(135deg, var(--accent), #157a41); box-shadow: 4px 4px 10px rgba(31,157,85,.35); }
+.mainnav a .icon { width: 20px; height: 20px; }
+
+/* ---------- نوار پایین موبایل ---------- */
+.bottombar { display: none; }
+
+/* ---------- چیدمان ---------- */
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
+.row { display: flex; gap: 18px; flex-wrap: wrap; }
+.col { flex: 1 1 320px; }
+.grid { display: grid; gap: 18px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* ---------- جداول ---------- */
+.table-wrap { overflow-x: auto; border-radius: var(--radius-sm); }
+table.tbl { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 520px; }
+table.tbl th, table.tbl td { padding: 11px 12px; text-align: center; }
+table.tbl thead th { color: var(--muted); font-weight: 700; border-bottom: 2px solid var(--shadow-dark); }
+table.tbl tbody tr { border-bottom: 1px solid rgba(0,0,0,.05); }
+table.tbl tbody tr:nth-child(even) { background: rgba(255,255,255,.35); }
+table.tbl .team-cell { display: flex; align-items: center; gap: 9px; text-align: right; }
+.team-logo { width: 30px; height: 30px; border-radius: 8px; object-fit: contain; background: #fff; padding: 2px; flex: none; }
+.qual { color: var(--ok); font-weight: 700; }
+.releg { color: var(--muted); }
+
+/* ---------- نشان‌ها ---------- */
+.badge { display: inline-block; padding: 3px 11px; border-radius: 20px; font-size: .76rem; font-weight: 700; background: var(--bg); box-shadow: inset 2px 2px 4px var(--shadow-dark), inset -2px -2px 4px var(--shadow-light); }
+.badge.green { color: #fff; background: var(--ok); box-shadow: none; }
+.badge.red { color: #fff; background: var(--danger); box-shadow: none; }
+.badge.gold { color: #fff; background: var(--gold); box-shadow: none; }
+.badge.gray { color: var(--muted); }
+
+/* ---------- آیکون و نقطه رنگ ---------- */
+.icon { display: inline-block; vertical-align: middle; }
+.color-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 1px 1px 2px rgba(0,0,0,.3); vertical-align: middle; margin-left: 4px; }
+
+/* ---------- کارت بازیکن (سبک کارت فوتبالی) ---------- */
+.player-card-fc {
+    position: relative; width: 230px; border-radius: 16px; overflow: hidden; color: #fff;
+    background: linear-gradient(160deg, #1f9d55 0%, #0c5e31 100%);
+    box-shadow: 7px 7px 16px var(--shadow-dark), -7px -7px 16px var(--shadow-light);
+    padding: 14px;
+}
+.player-card-fc .pc-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.player-card-fc .pc-no { font-size: 2.1rem; font-weight: 800; line-height: 1; }
+.player-card-fc .pc-pos { font-size: .72rem; background: rgba(255,255,255,.2); padding: 2px 8px; border-radius: 8px; }
+.player-card-fc .pc-photo { width: 110px; height: 120px; object-fit: cover; border-radius: 12px; margin: 10px auto; display: block; background: #fff; }
+.player-card-fc .pc-name { text-align: center; font-weight: 700; font-size: .95rem; }
+.player-card-fc .pc-team { text-align: center; font-size: .72rem; opacity: .85; }
+.player-card-fc .pc-bar { height: 6px; border-radius: 4px; background: linear-gradient(90deg, #d32f2f, #fff, #1565c0); margin-top: 8px; }
+
+/* ---------- کارت تیم ---------- */
+.team-card { text-align: center; padding: 18px; }
+.team-card img { width: 72px; height: 72px; border-radius: 16px; object-fit: contain; background: #fff; padding: 4px; margin: 0 auto 10px; }
+.team-card .tc-name { font-weight: 700; }
+.team-card .tc-meta { font-size: .82rem; color: var(--muted); }
+
+/* ---------- نمودار حذفی ---------- */
+.bracket { display: flex; gap: 20px; overflow-x: auto; padding: 10px 0 20px; }
+.bracket .round { display: flex; flex-direction: column; justify-content: space-around; gap: 16px; min-width: 200px; }
+.bracket .match { padding: 10px 12px; border-radius: 12px; }
+.bracket .match .mteam { display: flex; align-items: center; gap: 8px; padding: 5px 0; }
+.bracket .match .mteam.win { font-weight: 800; }
+.bracket .round-title { font-weight: 700; text-align: center; margin-bottom: 6px; color: var(--accent); }
+
+/* ---------- آمار ---------- */
+.stat-box { padding: 18px; text-align: center; }
+.stat-box .num { font-size: 1.9rem; font-weight: 800; color: var(--accent); }
+.stat-box .lbl { font-size: .82rem; color: var(--muted); }
+
+/* ---------- راهنمای صعود ---------- */
+.promo { font-size: .92rem; line-height: 2; }
+.promo li { margin-bottom: 4px; }
+
+/* ---------- فلش پیام ---------- */
+.flash { padding: 12px 16px; border-radius: 12px; margin: 0 0 16px; font-weight: 600; background: var(--bg); color: var(--c, var(--accent)); box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light); }
+
+/* ---------- ورود / ثبت‌نام ---------- */
+.auth-wrap { max-width: 460px; margin: 30px auto; }
+.auth-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+.auth-tabs a { flex: 1; text-align: center; padding: 11px; border-radius: 13px; font-weight: 700; background: var(--bg); box-shadow: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light); color: var(--ink); }
+.auth-tabs a.active { color: #fff; background: linear-gradient(135deg, var(--accent), #157a41); }
+
+.cred-box { padding: 16px; margin-top: 14px; border-radius: 14px; }
+.cred-box .cred-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed rgba(0,0,0,.1); }
+.cred-box .cred-row:last-child { border-bottom: none; }
+.cred-box code { font-size: 1.05rem; font-weight: 800; color: var(--accent-3); direction: ltr; }
+
+/* ---------- آپلود / دوربین ---------- */
+.upload-zone { border: 2px dashed var(--shadow-dark); border-radius: 14px; padding: 18px; text-align: center; cursor: pointer; background: var(--bg); }
+.upload-zone:hover { border-color: var(--accent); }
+.preview-img { width: 130px; height: 130px; object-fit: cover; border-radius: 14px; display: block; margin: 10px auto; }
+.camera-view { width: 100%; max-width: 320px; border-radius: 14px; display: block; margin: 0 auto; background: #000; }
+
+/* ---------- پنل‌ها ---------- */
+.panel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 14px; }
+.panel-link { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 12px; text-align: center; color: var(--ink); font-weight: 700; }
+.panel-link .icon { width: 34px; height: 34px; }
+.panel-link:hover { color: var(--accent); }
+
+/* ---------- چاپ کارت ---------- */
+.print-card { width: 340px; padding: 18px; border: 2px solid #222; border-radius: 14px; background: #fff; color: #111; font-size: .9rem; }
+.print-card img { max-width: 110px; }
+.print-actions { margin: 14px 0; }
+
+@media print {
+    body * { visibility: hidden; }
+    .print-area, .print-area * { visibility: visible; }
+    .print-area { position: absolute; left: 0; top: 0; }
+    .no-print { display: none !important; }
+}
+
+/* ---------- ریسپانسیو ---------- */
+@media (max-width: 860px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+    body { padding-bottom: 78px; }
+    .topbar { padding: 10px 12px; }
+    .topbar .brand .t1 { font-size: .9rem; }
+    .topbar .brand img { width: 40px; height: 40px; }
+    .mainnav { display: none; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .bottombar {
+        display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+        justify-content: space-around; padding: 8px 4px;
+        background: var(--glass-bg); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+        border-top: 1px solid var(--glass-brd);
+    }
+    .bottombar a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .68rem; color: var(--muted); font-weight: 600; }
+    .bottombar a.active { color: var(--accent); }
+    .bottombar a .icon { width: 22px; height: 22px; }
+    .player-card-fc { width: 100%; }
+}
+
+/* ---------- افزوده‌های صفحات پنل ---------- */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;justify-items:center}
+.cards-grid .player-card-fc{width:100%;max-width:260px}
+.player-card-fc.is-locked{opacity:.45;filter:grayscale(.8)}
+.inline{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+.inline-form{display:inline}
+.small-input{width:74px!important;padding:8px 10px!important;text-align:center}
+.event-row{display:grid;grid-template-columns:1fr 90px 46px;gap:8px;margin-bottom:8px;align-items:center}
+.event-row .minute{width:100%}
+.badge.blue{color:#fff;background:var(--accent-3);box-shadow:none}
+.badge.orange{color:#111;background:var(--gold);box-shadow:none}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;font-size:.95rem}
+.kv dt{color:var(--muted);font-weight:600}
+.kv dd{margin:0;font-weight:600}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.toolbar .spacer{flex:1}
+video.camera-view{transform:scaleX(-1)}
+.note-box{padding:12px 14px;border-radius:12px;background:rgba(224,168,46,.15);border:1px solid rgba(224,168,46,.5);font-size:.88rem;margin-bottom:14px;line-height:1.9}
+.print-card .kv{grid-template-columns:110px 1fr}
+.print-card .pc-head{display:flex;gap:14px;align-items:center;border-bottom:2px solid #1565c0;padding-bottom:10px;margin-bottom:12px}
+.print-card .pc-head img{width:96px;height:96px;object-fit:cover;border-radius:12px}
+table.tbl td .btn-sm{margin:2px}
+@media(max-width:640px){.cards-grid{grid-template-columns:1fr 1fr}.player-card-fc .pc-photo{width:84px;height:96px}.kv{grid-template-columns:105px 1fr}}

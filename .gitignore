@@ -1,0 +1,7 @@
+uploads/players/*
+!uploads/players/.keep
+!uploads/players/.htaccess
+uploads/insurance/*
+!uploads/insurance/.keep
+!uploads/insurance/.htaccess
+*.log
