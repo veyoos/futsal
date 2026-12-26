@@ -45,7 +45,9 @@
 
 ## آیکون‌های Microdot Graphic از Icons8
 
-آیکون‌های سایت از نویسنده **Microdot Graphic** در Icons8.com (مجموعه Microdots Premium) فراخوانی می‌شوند. چون دانلود مستقیم از Icons8 باید روی خود هاست انجام شود، اسکریپت آماده‌ای در `scripts/download_microdot_icons.php` قرار دارد:
+آیکون‌های فعلی سایت از مجموعه **Phosphor (Duotone)** هستند که با گرادیان رنگی تم سایت (سبز→آبی) به‌صورت فایل‌های SVG لوکال در `assets/icons` قرار گرفته‌اند (لایسنس MIT).
+
+اگر ترجیح می‌دهید از آیکون‌های نویسنده **Microdot Graphic** در Icons8.com (مجموعه Microdots Premium) استفاده شود، اسکریپت آماده‌ای در `scripts/download_microdot_icons.php` قرار دارد که روی هاست اجرا می‌شود:
 
 ```bash
 php scripts/download_microdot_icons.php
