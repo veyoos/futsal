@@ -14,8 +14,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $manager = trim($_POST['manager_name'] ?? '');
         $logoId = (int)($_POST['logo_id'] ?? 0);
 
+        $orgTakenStmt = $pdo->prepare("SELECT COUNT(*) FROM teams WHERE org_unit_id = ?");
+        $orgTakenStmt->execute([$orgUnit]);
+        $orgTaken = (int)$orgTakenStmt->fetchColumn() > 0;
+
         if ($name === '' || !$orgUnit || $coach === '' || $manager === '' || !$logoId) {
             $msg = 'لطفاً تمام فیلدها از جمله انتخاب لوگو را پر کنید.';
+        } elseif ($orgTaken) {
+            $msg = 'برای واحد سازمانی انتخاب‌شده قبلاً تیم ثبت شده است و امکان ثبت تیم دیگری برای آن وجود ندارد.';
         } elseif (empty($orgUnits)) {
             $msg = 'در حال حاضر هیچ واحد سازمانی تعریف نشده است. مدیر باید ابتدا واحدها را وارد کند.';
         } else {

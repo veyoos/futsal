@@ -34,8 +34,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 flash_set('این بازیکن توسط تیم دیگری انتخاب شده و غیرفعال است.', 'error');
             } elseif ($slots >= 10) {
                 flash_set('سقف ۱۰ بازیکن تیم تکمیل شده است.', 'error');
-            } elseif ($jersey < 1 || $jersey > 99) {
-                flash_set('شماره پیراهن باید بین ۱ تا ۹۹ باشد.', 'error');
+            } elseif ($jersey < 1 || $jersey > 10) {
+                flash_set('شماره پیراهن باید بین ۱ تا ۱۰ باشد.', 'error');
             } elseif ($jerseyTaken > 0) {
                 flash_set('این شماره پیراهن قبلاً در تیم شما اختصاص داده شده است.', 'error');
             } else {
@@ -162,8 +162,17 @@ page_head('مدیریت تیم', 'team/index.php');
                 <?= csrf_input() ?><input type="hidden" name="action" value="select_player">
                 <input type="hidden" name="player_id" value="<?= $p['id'] ?>">
                 <div class="inline" style="justify-content:center">
-                    <input class="input small-input" type="number" name="jersey_number" min="1" max="99" required placeholder="شماره پیراهن">
+                    <?php if (count($usedJerseys) >= 10): ?>
+                        <span class="badge green">شماره‌های ۱ تا ۱۰ کامل شده‌اند</span>
+                    <?php else: ?>
+                    <select class="select" name="jersey_number" required style="width:140px" title="شماره پیراهن (۱ تا ۱۰)">
+                        <option value="">شماره پیراهن</option>
+                        <?php for ($n = 1; $n <= 10; $n++): if (in_array($n, $usedJerseys, true)) continue; ?>
+                            <option value="<?= $n ?>"><?= fa_num($n) ?></option>
+                        <?php endfor; ?>
+                    </select>
                     <button class="btn btn-sm btn-primary" type="submit" data-confirm="این بازیکن انتخاب شود؟ تا زمان تأیید بازیکن، کارت او برای تیم‌های دیگر غیرفعال می‌شود.">انتخاب بازیکن</button>
+                    <?php endif; ?>
                 </div>
             </form>
         </div>

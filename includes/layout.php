@@ -48,10 +48,9 @@ function page_head($title = '', $active = '')
             </span>
         </a>
         <span class="spacer"></span>
-        <span class="year-chip"><?= icon('calendar', 18) ?> سال <?= e($year) ?></span>
         <?php if ($cu): ?>
             <a class="btn btn-sm" href="<?= a(role_home($cu['role'])) ?>"><?= icon('user', 18) ?> <?= e($role_label) ?></a>
-            <a class="btn btn-sm btn-ghost" href="<?= a('logout.php') ?>"><?= icon('logout', 18) ?></a>
+            <a class="btn btn-sm btn-ghost" href="<?= a('logout.php') ?>"><?= icon('logout', 18) ?> خروج</a>
         <?php else: ?>
             <a class="btn btn-sm btn-primary" href="<?= a('login.php') ?>"><?= icon('login', 18) ?> ورود</a>
         <?php endif; ?>

@@ -15,18 +15,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $first = trim($_POST['first_name'] ?? '');
         $last = trim($_POST['last_name'] ?? '');
-        $personnel = trim($_POST['personnel_number'] ?? '');
+        $personnel = normalize_personnel($_POST['personnel_number'] ?? '');
         $orgUnit = (int)($_POST['org_unit_id'] ?? 0) ?: null;
         $position = in_array($_POST['position'] ?? '', ['player', 'goalkeeper'], true) ? $_POST['position'] : 'player';
         $jerseyRaw = trim($_POST['jersey_number'] ?? '');
-        $jersey = $jerseyRaw === '' ? null : max(1, min(99, (int)$jerseyRaw));
+        $jersey = $jerseyRaw === '' ? null : max(1, min(10, (int)$jerseyRaw));
         $teamId = (int)($_POST['team_id'] ?? 0) ?: null;
         $status = in_array($_POST['status'] ?? '', ['pending', 'approved', 'rejected'], true) ? $_POST['status'] : $player['status'];
         $reason = trim($_POST['rejection_reason'] ?? '');
 
-        $dup = $pdo->prepare("SELECT id FROM players WHERE personnel_number = ? AND id <> ?");
-        $dup->execute([$personnel, $id]);
-        $isDup = (bool)$dup->fetch();
+        $isDup = personnel_exists($personnel, $id);
 
         if ($first === '' || $last === '' || $personnel === '') {
             flash_set('نام، نام خانوادگی و شماره پرسنلی الزامی است.', 'error');

@@ -54,6 +54,43 @@ function get_setting($key, $default = '')
     return $cache[$key] ?? $default;
 }
 
+/** وضعیت مهلت ثبت‌نام تیم: open | not_started | ended (از تنظیمات مدیر) */
+function team_registration_status()
+{
+    $start = (string)(get_setting('reg_start', '') ?: '');
+    $end = (string)(get_setting('reg_end', '') ?: '');
+    $now = time();
+    if ($start !== '' && $now < strtotime($start)) return 'not_started';
+    if ($end !== '' && $now > strtotime($end)) return 'ended';
+    return 'open';
+}
+
+/** نرمال‌سازی شماره پرسنلی: تبدیل ارقام فارسی/عربی به انگلیسی، حذف فاصله و صفرهای اول */
+function normalize_personnel($s)
+{
+    $s = trim((string)$s);
+    if ($s === '') return '';
+    $map = [];
+    foreach (['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'] as $i => $ch) $map[$ch] = (string)$i;
+    foreach (['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'] as $i => $ch) $map[$ch] = (string)$i;
+    $s = strtr($s, $map);
+    $s = preg_replace('/\s+/', '', $s);
+    $s = ltrim($s, '0');
+    return $s === '' ? '0' : $s;
+}
+
+/** آیا شماره پرسنلی (پس از نرمال‌سازی) تکراری است؟ */
+function personnel_exists($normalized, $excludeId = 0)
+{
+    global $pdo;
+    $stmt = $pdo->query("SELECT id, personnel_number FROM players WHERE personnel_number IS NOT NULL AND personnel_number <> ''");
+    foreach ($stmt->fetchAll() as $row) {
+        if ((int)$row['id'] === (int)$excludeId) continue;
+        if (normalize_personnel($row['personnel_number']) === $normalized) return true;
+    }
+    return false;
+}
+
 /** پیام‌های فلش (موقت) */
 function flash_set($msg, $type = 'info')
 {

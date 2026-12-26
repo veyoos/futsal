@@ -83,6 +83,32 @@ page_head('تنظیمات مدیر', 'admin/settings.php');
         </div>
 
         <div class="card neo" style="margin-top:16px">
+            <h3><?= icon('clock',18) ?> مهلت ثبت‌نام تیم</h3>
+            <p class="muted">بازه زمانی ثبت‌نام تیم را مشخص کنید. اگر زمان فعلی خارج از این بازه باشد، هنگام ثبت‌نام تیم خطای «زمان ثبت نام تیم به پایان رسیده است» نمایش داده می‌شود. خالی گذاشتن هر دو فیلد یعنی بدون محدودیت زمانی.</p>
+            <form method="post">
+                <?= csrf_input() ?><input type="hidden" name="action" value="save_reg_window">
+                <div class="field">
+                    <label>شروع ثبت‌نام تیم</label>
+                    <input class="input" type="datetime-local" name="reg_start" value="<?= !empty($settings['reg_start']) ? date('Y-m-d\TH:i', strtotime($settings['reg_start'])) : '' ?>">
+                </div>
+                <div class="field">
+                    <label>پایان ثبت‌نام تیم</label>
+                    <input class="input" type="datetime-local" name="reg_end" value="<?= !empty($settings['reg_end']) ? date('Y-m-d\TH:i', strtotime($settings['reg_end'])) : '' ?>">
+                </div>
+                <button class="btn btn-primary" type="submit"><?= icon('check',16) ?> ذخیره مهلت ثبت‌نام</button>
+            </form>
+            <p class="muted" style="margin-top:8px;font-size:.85rem">
+                وضعیت فعلی:
+                <?php
+                $rs = team_registration_status();
+                echo $rs === 'open' ? '<span class="badge green">ثبت‌نام تیم باز است</span>'
+                    : ($rs === 'ended' ? '<span class="badge red">ثبت‌نام تیم پایان یافته است</span>'
+                    : '<span class="badge orange">ثبت‌نام تیم هنوز آغاز نشده است</span>');
+                ?>
+            </p>
+        </div>
+
+        <div class="card neo" style="margin-top:16px">
             <h3>ساخت کاربر اپراتور</h3>
             <p class="muted">فهرست اپراتورهای ساخته‌شده و مدیریت همه کاربران (رمز جدید / حذف) در صفحه «کاربران و اپراتورها» است.</p>
             <a class="btn btn-sm" href="<?= a('admin/users.php?role=operator') ?>"><?= icon('users',15) ?> مشاهده فهرست اپراتورها</a>

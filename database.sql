@@ -20,6 +20,9 @@ CREATE TABLE `settings` (
   `ai_api_url`   VARCHAR(500) DEFAULT NULL,
   `ai_api_key`   VARCHAR(255) DEFAULT NULL,
   `ai_model`     VARCHAR(200) DEFAULT NULL,
+  -- مهلت ثبت‌نام تیم (توسط مدیر تنظیم می‌شود؛ خالی = بدون محدودیت زمانی)
+  `reg_start`    DATETIME     DEFAULT NULL,
+  `reg_end`      DATETIME     DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

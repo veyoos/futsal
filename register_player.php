@@ -10,14 +10,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $first = trim($_POST['first_name'] ?? '');
         $last = trim($_POST['last_name'] ?? '');
-        $personnel = trim($_POST['personnel_number'] ?? '');
+        $personnel = normalize_personnel($_POST['personnel_number'] ?? '');
         $orgUnit = (int)($_POST['org_unit_id'] ?? 0);
         $position = in_array($_POST['position'] ?? '', ['player', 'goalkeeper'], true) ? $_POST['position'] : 'player';
 
-        // بررسی تکراری بودن شماره پرسنلی
-        $dup = $pdo->prepare("SELECT id FROM players WHERE personnel_number = ?");
-        $dup->execute([$personnel]);
-        $isDup = (bool)$dup->fetch();
+        // بررسی تکراری بودن شماره پرسنلی (با نرمال‌سازی ارقام فارسی/عربی و صفرهای اول)
+        $isDup = personnel_exists($personnel);
 
         if ($first === '' || $last === '' || $personnel === '' || !$orgUnit) {
             $msg = 'لطفاً تمام فیلدهای اصلی (نام، نام خانوادگی، شماره پرسنلی و واحد سازمانی) را پر کنید.';
