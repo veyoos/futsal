@@ -31,7 +31,7 @@ page_head('ورود', 'login.php');
             <?= csrf_input() ?>
             <div class="field">
                 <label>نام‌کاربری</label>
-                <input class="input" name="username" required autofocus placeholder="مثال: GZ... یا admin">
+                <input class="input" name="username" required autofocus placeholder="مثال: GZP14050001 یا GZT14050001 یا admin">
             </div>
             <div class="field">
                 <label>رمز عبور</label>

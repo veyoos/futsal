@@ -143,6 +143,31 @@ function generate_username($base, $table = 'users', $column = 'username')
     return 'GZ' . ucfirst($slug) . time();
 }
 
+/**
+ * نام‌کاربری دوره‌ای مسابقات: پیشوند + سال مسابقات + شماره چهاررقمی یکتا
+ * بازیکن: GZP14050001 — تیم: GZT14050001
+ * (سال از تنظیمات مدیر خوانده می‌شود؛ اگر خالی باشد سال شمسی جاری استفاده می‌شود)
+ */
+function generate_tournament_username($prefix)
+{
+    global $pdo;
+    $year = preg_replace('/\D+/', '', (string)get_setting('year', ''));
+    if ($year === '') {
+        $j = gregorian_to_jalali((int)date('Y'), (int)date('n'), (int)date('j'));
+        $year = (string)$j[0];
+    }
+    $base = $prefix . $year;
+    for ($i = 1; $i <= 9999; $i++) {
+        $candidate = $base . str_pad((string)$i, 4, '0', STR_PAD_LEFT);
+        $stmt = $pdo->prepare("SELECT COUNT(*) FROM users WHERE username = ?");
+        $stmt->execute([$candidate]);
+        if ($stmt->fetchColumn() == 0) {
+            return $candidate;
+        }
+    }
+    return $base . time();
+}
+
 /** تولید رمز ۸ رقمی عددی */
 function generate_numeric_password($len = 8)
 {

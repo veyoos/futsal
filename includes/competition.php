@@ -56,6 +56,7 @@ function team_raw_stats($team_id)
 /** محاسبه جدول یک گروه (مرتب‌شده طبق قوانین) */
 function compute_standings($group_id)
 {
+    global $pdo;
     $teams = group_teams($group_id);
     $stats = [];
     foreach ($teams as &$t) {

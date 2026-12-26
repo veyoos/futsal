@@ -20,7 +20,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $msg = 'در حال حاضر هیچ واحد سازمانی تعریف نشده است. مدیر باید ابتدا واحدها را وارد کند.';
         } else {
             $org = find_row('org_units', $orgUnit);
-            $username = generate_username($name . ' ' . ($org['name'] ?? ''), 'users', 'username');
+            // نام‌کاربری تیم: GZT + سال مسابقات + شماره چهاررقمی (مثلاً GZT14050001)
+            $username = generate_tournament_username('GZT');
             $password = generate_numeric_password(8);
             $hash = password_hash($password, PASSWORD_DEFAULT);
 

@@ -51,7 +51,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $photoJersey = $photoPath;
                 }
 
-                $username = generate_username($first . ' ' . $last, 'users', 'username');
+                // نام‌کاربری بازیکن: GZP + سال مسابقات + شماره چهاررقمی (مثلاً GZP14050001)
+                $username = generate_tournament_username('GZP');
                 $password = generate_numeric_password(8);
                 $hash = password_hash($password, PASSWORD_DEFAULT);
 
