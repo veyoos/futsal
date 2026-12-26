@@ -24,10 +24,16 @@ function redirect($path)
     exit;
 }
 
-/** آیکون (فایل SVG محلی در پوشه assets/icons) */
+/**
+ * آیکون (فایل محلی در پوشه assets/icons)
+ * اگر نسخه PNG (مثلاً آیکون‌های Microdot دانلودشده با اسکریپت scripts/)
+ * وجود داشته باشد همان استفاده می‌شود؛ در غیر این صورت SVG محلی.
+ */
 function icon($name, $size = 22, $class = '')
 {
-    $src = a(ICONS_DIR . $name . '.svg');
+    $png = __DIR__ . '/../' . ICONS_DIR . $name . '.png';
+    $ext = file_exists($png) ? 'png' : 'svg';
+    $src = a(ICONS_DIR . $name . '.' . $ext);
     return '<img src="' . $src . '" width="' . (int)$size . '" height="' . (int)$size .
            '" class="icon ' . e($class) . '" alt="" aria-hidden="true">';
 }

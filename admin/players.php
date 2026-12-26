@@ -58,12 +58,17 @@ page_head($pageTitle, 'admin/players.php');
                 <?php if ($p['status'] === 'approved'): ?><span class="badge green">تأیید شده</span>
                 <?php elseif ($p['status'] === 'rejected'): ?><span class="badge red">رد شده</span>
                 <?php else: ?><span class="badge orange">در انتظار</span><?php endif; ?>
+                <?php if ($p['status'] === 'rejected' && !empty($p['rejection_reason'])): ?>
+                    <div style="font-size:.78rem;color:var(--danger);margin-top:4px">دلیل رد: <?= e($p['rejection_reason']) ?></div>
+                <?php endif; ?>
             </td>
             <td>
                 <form method="post" class="inline-form"><?= csrf_input() ?><input type="hidden" name="player_id" value="<?= $p['id'] ?>"><input type="hidden" name="action" value="approve">
                     <button class="btn btn-sm btn-primary" type="submit">تأیید</button></form>
                 <form method="post" class="inline-form"><?= csrf_input() ?><input type="hidden" name="player_id" value="<?= $p['id'] ?>"><input type="hidden" name="action" value="reject">
-                    <button class="btn btn-sm btn-ghost" type="submit" data-confirm="ثبت‌نام این بازیکن رد شود؟">رد</button></form>
+                    <input class="input" name="reason" required placeholder="دلیل رد (برای بازیکن نمایش داده می‌شود)" style="width:190px" title="دلیل رد">
+                    <button class="btn btn-sm btn-ghost" type="submit" data-confirm="ثبت‌نام این بازیکن با این دلیل رد شود؟">رد</button></form>
+                <a class="btn btn-sm" href="<?= a('admin/player_edit.php?id=' . $p['id']) ?>"><?= icon('edit',14) ?> ویرایش</a>
                 <a class="btn btn-sm" href="<?= a('admin/print_player.php?id=' . $p['id']) ?>"><?= icon('print',14) ?> کارت</a>
                 <?php if ($p['insurance_photo']): ?><a class="btn btn-sm" target="_blank" href="<?= e(a($p['insurance_photo'])) ?>">بیمه</a><?php endif; ?>
             </td>

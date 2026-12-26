@@ -51,6 +51,15 @@ page_head('پنل بازیکن', 'player/index.php');
 ?>
 <h2 class="section-title"><?= icon('player',26) ?> پنل بازیکن — <?= e($player['first_name'] . ' ' . $player['last_name']) ?></h2>
 
+<?php if ($player['status'] === 'rejected'): ?>
+    <div class="flash" style="--c:var(--danger)">
+        ثبت‌نام شما توسط مدیر رد شده است.
+        <?php if (!empty($player['rejection_reason'] ?? '')): ?><br><b>دلیل رد:</b> <?= e($player['rejection_reason']) ?><?php endif; ?>
+        <br>می‌توانید اطلاعات خود را ویرایش کنید و پس از ذخیره، پرونده برای تأیید مجدد به مدیر ارسال می‌شود.
+        <div style="margin-top:8px"><a class="btn btn-sm btn-primary" href="<?= a('player/edit.php') ?>"><?= icon('edit',15) ?> ویرایش اطلاعات و ارسال مجدد</a></div>
+    </div>
+<?php endif; ?>
+
 <?php if (!empty($invitations)): ?>
     <?php foreach ($invitations as $inv): ?>
     <div class="card glass" style="border:2px solid var(--gold)">

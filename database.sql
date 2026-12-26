@@ -11,10 +11,15 @@ SET NAMES utf8mb4;
 
 -- ----- تنظیمات کلی -----
 CREATE TABLE `settings` (
-  `id`         TINYINT      NOT NULL DEFAULT 1,
-  `year`       VARCHAR(10)  NOT NULL DEFAULT '1403',
-  `title`      VARCHAR(200) NOT NULL DEFAULT 'جام کارگری فوتسال گهرزمین',
-  `org_name`   VARCHAR(200) NOT NULL DEFAULT 'شرکت معدنی و صنعتی گهرزمین',
+  `id`           TINYINT      NOT NULL DEFAULT 1,
+  `year`         VARCHAR(10)  NOT NULL DEFAULT '1403',
+  `title`        VARCHAR(200) NOT NULL DEFAULT 'جام کارگری فوتسال گهرزمین',
+  `org_name`     VARCHAR(200) NOT NULL DEFAULT 'شرکت معدنی و صنعتی گهرزمین',
+  -- تنظیمات سرویس هوش مصنوعی تبدیل عکس به لباس تیم ملی (از پنل مدیر قابل تنظیم است)
+  `ai_provider`  VARCHAR(30)  NOT NULL DEFAULT 'openai',
+  `ai_api_url`   VARCHAR(500) DEFAULT NULL,
+  `ai_api_key`   VARCHAR(255) DEFAULT NULL,
+  `ai_model`     VARCHAR(200) DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
