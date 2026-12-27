@@ -283,7 +283,7 @@ table.tbl .team-cell { display: flex; align-items: center; gap: 9px; text-align:
     .grid-3 { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
-    body { padding-bottom: 78px; }
+    body { padding-bottom: 94px; }
     .topbar { padding: 10px 12px; }
     .topbar .brand .t1 { font-size: .9rem; }
     .topbar .brand img { width: 40px; height: 40px; }
@@ -295,7 +295,7 @@ table.tbl .team-cell { display: flex; align-items: center; gap: 9px; text-align:
         background: var(--glass-bg); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
         border-top: 1px solid var(--glass-brd);
     }
-    .bottombar a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .68rem; color: var(--muted); font-weight: 600; }
+    .bottombar a { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .66rem; line-height: 1.25; text-align: center; color: var(--muted); font-weight: 600; }
     .bottombar a.active { color: var(--accent); }
     .bottombar a .icon { width: 22px; height: 22px; }
     .player-card-fc { width: 100%; }

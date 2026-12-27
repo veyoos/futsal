@@ -31,7 +31,7 @@ page_head('ورود', 'login.php');
             <?= csrf_input() ?>
             <div class="field">
                 <label>نام‌کاربری</label>
-                <input class="input" name="username" required autofocus placeholder="مثال: GZP14050001 یا GZT14050001 یا admin">
+                <input class="input" name="username" required autofocus dir="ltr" placeholder="GZP1405">
             </div>
             <div class="field">
                 <label>رمز عبور</label>
@@ -42,9 +42,6 @@ page_head('ورود', 'login.php');
         <p class="center muted" style="margin-top:14px">
             حساب کاربری ندارید؟
             <a href="<?= a('register.php') ?>">ثبت‌نام تیم یا بازیکن</a>
-        </p>
-        <p class="center muted" style="font-size:.8rem">
-            مدیر سایت: <code>admin</code> / رمز پیش‌فرض <code>GZadmin1403</code> (در پنل تغییر دهید)
         </p>
     </div>
 </div>

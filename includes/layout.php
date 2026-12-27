@@ -82,7 +82,11 @@ function page_foot()
 
     <nav class="bottombar">
         <?php
-        $mobile = array_slice($nav, 0, 5);
+        $wantMobile = ['index.php', 'public/standings.php', 'public/schedule.php', 'public/scorers.php', 'public/stats.php', 'public/teams.php'];
+        $mobile = [];
+        foreach ($nav as $n) {
+            if (in_array($n['href'], $wantMobile, true)) $mobile[] = $n;
+        }
         foreach ($mobile as $n):
             $isActive = strpos($cur, $n['href']) !== false;
         ?>

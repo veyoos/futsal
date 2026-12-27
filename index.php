@@ -1,9 +1,6 @@
 <?php
 require 'includes/init.php';
 $groups = $pdo->query("SELECT * FROM groups_tbl ORDER BY sort_order, id")->fetchAll();
-$teamCount = $pdo->query("SELECT COUNT(*) FROM teams")->fetchColumn();
-$playerCount = $pdo->query("SELECT COUNT(*) FROM players WHERE status='approved'")->fetchColumn();
-$played = $pdo->query("SELECT COUNT(*) FROM matches WHERE status='played'")->fetchColumn();
 
 $upcoming = $pdo->prepare("SELECT * FROM matches WHERE status='scheduled' ORDER BY match_date ASC, match_time ASC LIMIT 5");
 $upcoming->execute(); $upcoming = $upcoming->fetchAll();
@@ -25,19 +22,14 @@ page_head('', 'index.php');
     </div>
 </div>
 
-<div class="grid grid-4" style="margin:18px 0">
-    <div class="stat-box neo"><div class="num"><?= fa_num($teamCount) ?></div><div class="lbl">تیم‌های ثبت‌شده</div></div>
-    <div class="stat-box neo"><div class="num"><?= fa_num($playerCount) ?></div><div class="lbl">بازیکن تایید‌شده</div></div>
-    <div class="stat-box neo"><div class="num"><?= fa_num($played) ?></div><div class="lbl">مسابقه انجام‌شده</div></div>
-    <div class="stat-box neo"><div class="num"><?= fa_num(count($groups)) ?></div><div class="lbl">گروه‌های مسابقات</div></div>
-</div>
-
+<div style="margin-top:18px">
 <?php if (empty($groups)): ?>
     <div class="card neo"><p class="center muted">هنوز گروه‌بندی مسابقات توسط مدیر تعیین نشده است. پس از ثبت تیم‌ها و چینش جداول، اطلاعات اینجا نمایش داده می‌شود.</p></div>
 <?php else: ?>
     <?php foreach ($groups as $g): render_standings_table($g['id']); endforeach; ?>
     <?php render_promotion_guide(); ?>
 <?php endif; ?>
+</div>
 
 <div class="row" style="margin-top:10px">
     <div class="col">
