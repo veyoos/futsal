@@ -1,8 +1,10 @@
 <?php
 require 'includes/init.php';
 
-$orgUnits = $pdo->query("SELECT * FROM org_units ORDER BY name")->fetchAll();
+// واحدهایی که قبلاً تیم ثبت کرده‌اند از فهرست انتخاب حذف می‌شوند
+$orgUnits = $pdo->query("SELECT * FROM org_units WHERE id NOT IN (SELECT org_unit_id FROM teams WHERE org_unit_id IS NOT NULL) ORDER BY name")->fetchAll();
 $logos = $pdo->query("SELECT * FROM logos WHERE used_by_team_id IS NULL ORDER BY name")->fetchAll();
+$regStatus = team_registration_status();
 
 $msg = null; $saved = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -18,7 +20,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $orgTakenStmt->execute([$orgUnit]);
         $orgTaken = (int)$orgTakenStmt->fetchColumn() > 0;
 
-        if ($name === '' || !$orgUnit || $coach === '' || $manager === '' || !$logoId) {
+        if ($regStatus === 'ended') {
+            $msg = 'زمان ثبت نام تیم به پایان رسیده است.';
+        } elseif ($regStatus === 'not_started') {
+            $msg = 'ثبت‌نام تیم هنوز آغاز نشده است.';
+        } elseif ($name === '' || !$orgUnit || $coach === '' || $manager === '' || !$logoId) {
             $msg = 'لطفاً تمام فیلدها از جمله انتخاب لوگو را پر کنید.';
         } elseif ($orgTaken) {
             $msg = 'برای واحد سازمانی انتخاب‌شده قبلاً تیم ثبت شده است و امکان ثبت تیم دیگری برای آن وجود ندارد.';
@@ -77,9 +83,19 @@ page_head('ثبت‌نام تیم', 'register.php');
     <div class="card glass">
         <h2 style="margin-top:0"><?= icon('team',24) ?> ثبت‌نام تیم</h2>
         <?php if ($msg): ?><div class="flash" style="--c:var(--danger)"><?= e($msg) ?></div><?php endif; ?>
-        <?php if (empty($orgUnits)): ?>
-            <p class="muted">هنوز هیچ واحد سازمانی توسط مدیر تعریف نشده است. لطفاً بعداً مراجعه کنید.</p>
+        <?php if ($regStatus === 'ended'): ?>
+            <div class="flash" style="--c:var(--danger)">زمان ثبت نام تیم به پایان رسیده است.</div>
+            <p class="muted center">مهلت ثبت‌نام تیم‌ها به پایان رسیده و امکان ثبت تیم جدید وجود ندارد.</p>
+        <?php elseif ($regStatus === 'not_started'): ?>
+            <div class="flash" style="--c:var(--warn)">ثبت‌نام تیم هنوز آغاز نشده است.</div>
+            <p class="muted center">لطفاً در زمان اعلام‌شده برای ثبت‌نام تیم مراجعه کنید.</p>
+        <?php elseif (empty($orgUnits)): ?>
+            <p class="muted">در حال حاضر واحد سازمانی آزادی برای ثبت تیم وجود ندارد (واحدی تعریف نشده یا همه واحدها تیم خود را ثبت کرده‌اند). لطفاً بعداً مراجعه کنید.</p>
         <?php else: ?>
+        <?php $winStart = get_setting('reg_start', ''); $winEnd = get_setting('reg_end', ''); ?>
+        <?php if ($winStart || $winEnd): ?>
+            <p class="muted center">مهلت ثبت‌نام تیم: از <?= $winStart ? mysql_to_jalali_datetime($winStart) : '—' ?> تا <?= $winEnd ? mysql_to_jalali_datetime($winEnd) : '—' ?></p>
+        <?php endif; ?>
         <form method="post">
             <?= csrf_input() ?>
             <div class="field">

@@ -21,9 +21,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } elseif ($start !== null && $end !== null && strtotime($end) <= strtotime($start)) {
                 flash_set('تاریخ پایان ثبت‌نام باید بعد از تاریخ شروع باشد.', 'error');
             } else {
-                $pdo->prepare("UPDATE settings SET reg_start = ?, reg_end = ? WHERE id = 1")
-                    ->execute([$start, $end]);
-                flash_set('مهلت ثبت‌نام تیم ذخیره شد. خارج از این بازه زمانی، ثبت‌نام تیم انجام نمی‌شود.', 'success');
+                try {
+                    $pdo->prepare("UPDATE settings SET reg_start = ?, reg_end = ? WHERE id = 1")
+                        ->execute([$start, $end]);
+                    flash_set('مهلت ثبت‌نام تیم ذخیره شد. خارج از این بازه زمانی، ثبت‌نام تیم انجام نمی‌شود.', 'success');
+                } catch (Exception $ex) {
+                    flash_set('ذخیره مهلت ثبت‌نام انجام نشد. ممکن است ستون‌های reg_start/reg_end در دیتابیس نباشند؛ فایل database_update_v1.2.1.sql را در phpMyAdmin اجرا کنید.', 'error');
+                }
             }
         } elseif ($action === 'add_unit') {
             $name = trim($_POST['name'] ?? '');
@@ -50,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $id = (int)($_POST['logo_id'] ?? 0);
             $logo = find_row('logos', $id);
             if ($logo && empty($logo['used_by_team_id'])) {
-                $f = TEAM_LOGOS . $logo['filename'];
+                $f = app_fs_path(TEAM_LOGOS . $logo['filename']);
                 if (file_exists($f) && strpos($logo['filename'], 'logo0') !== 0) @unlink($f);
                 $pdo->prepare("DELETE FROM logos WHERE id=?")->execute([$id]);
                 flash_set('لوگو حذف شد.', 'success');

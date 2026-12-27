@@ -4,7 +4,21 @@
  * عکس بازیکن عیناً همان‌طور که کاربر ارسال می‌کند در سایت نمایش داده می‌شود.
  */
 
-/** آپلود یک فایل تصویری و بازگرداندن مسیر نسبی */
+/**
+ * مسیر واقعی فایل روی دیسک بر اساس ریشه برنامه — مستقل از پوشه اسکریپت فعلی.
+ * (مسیرهای نسبی مثل uploads/players از پوشه‌های فرعی مثل admin/ یا player/
+ *  به‌اشتباه داخل همان زیرپوشه ذخیره می‌شدند.)
+ */
+function app_fs_path($relPath)
+{
+    $relPath = (string)$relPath;
+    if ($relPath !== '' && ($relPath[0] === '/' || preg_match('/^[A-Za-z]:[\\\\\/]/', $relPath))) {
+        return $relPath;
+    }
+    return __DIR__ . '/../' . ltrim($relPath, '/');
+}
+
+/** آپلود یک فایل تصویری؛ ذخیره در ریشه برنامه و بازگرداندن مسیر وب‌نسبی (برای دیتابیس/نمایش) */
 function handle_upload($file, $destDir, $prefix = 'img')
 {
     if (empty($file) || $file['error'] !== UPLOAD_ERR_OK) return false;
@@ -13,11 +27,11 @@ function handle_upload($file, $destDir, $prefix = 'img')
     $mime = $finfo->file($file['tmp_name']);
     if (!in_array($mime, $allowed, true)) return false;
     $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif'][$mime];
-    if (!is_dir($destDir)) mkdir($destDir, 0755, true);
+    $fsDir = app_fs_path($destDir);
+    if (!is_dir($fsDir)) mkdir($fsDir, 0755, true);
     $name = $prefix . '_' . bin2hex(random_bytes(6)) . '.' . $ext;
-    $path = rtrim($destDir, '/') . '/' . $name;
-    if (!move_uploaded_file($file['tmp_name'], $path)) return false;
-    return $path;
+    if (!move_uploaded_file($file['tmp_name'], rtrim($fsDir, '/') . '/' . $name)) return false;
+    return rtrim($destDir, '/') . '/' . $name;
 }
 
 /** ذخیره تصویر دوربین (data URL) در فایل */
@@ -28,9 +42,9 @@ function data_url_to_file($dataUrl, $destDir, $prefix = 'cam')
     $b64 = substr($dataUrl, strpos($dataUrl, ',') + 1);
     $bin = base64_decode($b64);
     if ($bin === false) return false;
-    if (!is_dir($destDir)) mkdir($destDir, 0755, true);
+    $fsDir = app_fs_path($destDir);
+    if (!is_dir($fsDir)) mkdir($fsDir, 0755, true);
     $name = $prefix . '_' . bin2hex(random_bytes(6)) . '.' . $ext;
-    $path = rtrim($destDir, '/') . '/' . $name;
-    file_put_contents($path, $bin);
-    return $path;
+    file_put_contents(rtrim($fsDir, '/') . '/' . $name, $bin);
+    return rtrim($destDir, '/') . '/' . $name;
 }
