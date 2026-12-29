@@ -65,7 +65,7 @@ function render_standings_table($group_id, $highlight_qual = true)
                 <thead>
                     <tr>
                         <th>#</th><th style="text-align:right">تیم</th>
-                        <th>ب</th><th>بَرد</th><th>مساوی</th><th>باخت</th>
+                        <th>بازی</th><th>بُرد</th><th>مساوی</th><th>باخت</th>
                         <th>زده</th><th>خورده</th><th>تفاضل</th><th>امتیاز</th>
                     </tr>
                 </thead>

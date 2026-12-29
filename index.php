@@ -17,8 +17,8 @@ page_head('', 'index.php');
     <h1 style="margin:.2em 0"><?= e(SITE_NAME) ?></h1>
     <p class="muted" style="margin:0"><?= e(ORG_NAME) ?> · دوره <?= e(get_setting('year')) ?></p>
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">
-        <a class="btn btn-primary" href="<?= a('register.php') ?>"><?= icon('user',18) ?> ثبت‌نام</a>
-        <a class="btn" href="<?= a('login.php') ?>"><?= icon('login',18) ?> ورود کاربران</a>
+        <a class="btn btn-primary" href="<?= a('register.php') ?>">ثبت‌نام</a>
+        <a class="btn" href="<?= a('login.php') ?>">ورود کاربران</a>
     </div>
 </div>
 

@@ -35,7 +35,7 @@ function page_head($title = '', $active = '')
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title><?= e($title ? $title . ' | ' . $site : $site) ?></title>
-    <link rel="stylesheet" href="<?= a('assets/css/style.css') ?>">
+    <link rel="stylesheet" href="<?= a('assets/css/style.css?v=1.1') ?>">
     <link rel="icon" href="<?= a('Logo.png') ?>">
     <script>window.TEAM_INFO_URL = '<?= a('ajax/team_info.php') ?>';</script>
 </head>
@@ -53,7 +53,7 @@ function page_head($title = '', $active = '')
             <a class="btn btn-sm" href="<?= a(role_home($cu['role'])) ?>"><?= icon('user', 18) ?> <?= e($role_label) ?></a>
             <a class="btn btn-sm btn-ghost" href="<?= a('logout.php') ?>"><?= icon('logout', 18) ?> خروج</a>
         <?php else: ?>
-            <a class="btn btn-sm btn-primary" href="<?= a('login.php') ?>"><?= icon('login', 18) ?> ورود</a>
+            <a class="btn btn-sm btn-primary" href="<?= a('login.php') ?>">ورود</a>
         <?php endif; ?>
     </header>
 

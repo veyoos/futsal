@@ -63,7 +63,6 @@ body {
     padding-bottom: 90px; /* فضای نوار پایین موبایل */
 }
 
-img { max-width: 100%; }
 a { color: var(--accent-3); text-decoration: none; }
 
 /* ---------- ابزارهای نیومورفیسم ---------- */
@@ -133,7 +132,7 @@ a { color: var(--accent-3); text-decoration: none; }
     outline: none;
 }
 .input:focus, .select:focus, .textarea:focus { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light), 0 0 0 2px var(--accent); }
-.select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-left: 34px; }
+.select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px, 5px 5px; padding-right: 30px; background-repeat: no-repeat; padding-left: 34px; }
 textarea.textarea { resize: vertical; min-height: 90px; }
 
 /* ---------- نوار بالا (هدر) ---------- */
@@ -326,7 +325,7 @@ table.tbl td .btn-sm{margin:2px}
 @media(max-width:640px){.cards-grid{grid-template-columns:1fr 1fr}.player-card-fc .pc-photo{width:84px;height:96px}.kv{grid-template-columns:105px 1fr}}
 
 /* ---------- لینک نام تیم و پاپ‌آپ اطلاعات تیم ---------- */
-.team-name-link{color:var(--ink);cursor:pointer;font-weight:700;border-bottom:1px dotted var(--accent-3);text-decoration:none}
+.team-name-link{color:var(--ink);cursor:pointer;font-weight:700;text-decoration:none}
 .team-name-link:hover{color:var(--accent-3)}
 .modal-overlay{position:fixed;inset:0;z-index:200;display:none;align-items:flex-start;justify-content:center;padding:14px;overflow-y:auto;background:rgba(20,26,38,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .modal-overlay.open{display:flex}
@@ -339,3 +338,8 @@ table.tbl td .btn-sm{margin:2px}
 .yc-dot{background:#f7d117;border:1px solid #c9a800}
 .rc-dot{background:#d32f2f;border:1px solid #8f1d1d}
 @media(max-width:640px){.modal-box{margin:8px auto;padding:14px}.modal-box .modal-head img{width:54px;height:54px}}
+
+/* ---------- وضعیت کارت بازیکن در فهرست انتخاب تیم (سبز آزاد / نارنجی دارای درخواست / خاکستری عضو تیم دیگر) ---------- */
+.pc-wanted .player-card-fc { box-shadow: 0 0 0 3px rgba(242,153,46,.85), 0 10px 24px rgba(242,153,46,.28) !important; }
+.pc-free .player-card-fc { box-shadow: 0 0 0 3px rgba(31,157,85,.5) !important; }
+.pc-taken .player-card-fc { filter: grayscale(.9); opacity: .55; }

@@ -22,8 +22,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $pdo->prepare("UPDATE transfers SET status='accepted' WHERE id=?")->execute([$tid]);
                 $pdo->prepare("UPDATE players SET team_id=?, jersey_number=? WHERE id=?")
                     ->execute([$tr['team_id'], $tr['jersey_number'], $playerId]);
+                // سایر دعوت‌های در انتظارِ تیم‌های دیگر لغو می‌شوند (بازیکن تیم خود را انتخاب کرد)
+                $pdo->prepare("UPDATE transfers SET status='cancelled' WHERE player_id=? AND id<>? AND status='pending'")
+                    ->execute([$playerId, $tid]);
                 $pdo->commit();
-                flash_set('موافقت شما ثبت شد؛ از حالا بازیکن قطعی این تیم هستید و تغییر آن فقط توسط مدیر امکان‌پذیر است.', 'success');
+                flash_set('موافقت شما ثبت شد؛ از حالا بازیکن قطعی این تیم هستید، سایر دعوت‌های در انتظار لغو شدند و تغییر تیم فقط توسط مدیر امکان‌پذیر است.', 'success');
             } catch (Exception $e) { $pdo->rollBack(); flash_set('خطا در ثبت موافقت.', 'error'); }
         } elseif ($action === 'reject') {
             $pdo->prepare("UPDATE transfers SET status='rejected' WHERE id=?")->execute([$tid]);

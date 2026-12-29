@@ -35,7 +35,7 @@ page_head('ورود', 'login.php');
             </div>
             <div class="field">
                 <label>رمز عبور</label>
-                <input class="input" type="password" name="password" required placeholder="رمز عبور">
+                <input style="text-align: left;" class="input" type="password" name="password" required placeholder="رمز عبور">
             </div>
             <button class="btn btn-primary btn-block" type="submit">ورود</button>
         </form>
